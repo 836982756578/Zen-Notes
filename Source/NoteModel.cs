@@ -26,7 +26,7 @@ namespace ZenNotes
         public NoteData()
         {
             Id = Guid.NewGuid().ToString("N");
-            Title = "Yeni Not";
+            Title = Lang.T("New Note", "Yeni Not");
             Content = "";
             ColorTheme = "Obsidian";
             Width = 320;
@@ -62,15 +62,26 @@ namespace ZenNotes
                 // Default Welcome Note
                 var welcome = new NoteData
                 {
-                    Title = "☯️ Hoş Geldiniz - Zen Notes",
-                    Content = "Zen Notes masaüstü not alma aracına hoş geldiniz!\n\n" +
-                              "✨ Özellikler:\n" +
-                              "- Notu taşımak için başlığı sürükleyin.\n" +
-                              "- '▲' butonuna veya başlığa çift tıklayarak notu kenara katlayın.\n" +
-                              "- 📌 butonu ile en üstte sabitleyin.\n" +
-                              "- 🎨 Renk paleti ile not rengini özelleştirin.\n" +
-                              "- Yeni not için ➕ butonuna veya Ctrl+Shift+N kısayoluna basın.\n\n" +
-                              "Serkan ŞENTÜRK tarafından özenle geliştirildi.",
+                    Title = Lang.T("☯️ Welcome - Zen Notes", "☯️ Hoş Geldiniz - Zen Notes"),
+                    Content = Lang.T(
+                        "Welcome to Zen Notes desktop sticky notes!\n\n" +
+                        "✨ Features:\n" +
+                        "- Drag the header to move the note anywhere.\n" +
+                        "- Click '▲' or double-click the header to roll up.\n" +
+                        "- Click 📌 to keep always on top.\n" +
+                        "- Click 🎨 to switch between 5 acrylic color themes.\n" +
+                        "- Press ➕ or Ctrl+Shift+N to create a new note.\n" +
+                        "- Press Ctrl+T to insert a ☐ checklist item.\n\n" +
+                        "Crafted by Serkan ŞENTÜRK.",
+                        "Zen Notes masaüstü not alma aracına hoş geldiniz!\n\n" +
+                        "✨ Özellikler:\n" +
+                        "- Notu taşımak için başlığı sürükleyin.\n" +
+                        "- '▲' butonuna veya başlığa çift tıklayarak notu kenara katlayın.\n" +
+                        "- 📌 butonu ile en üstte sabitleyin.\n" +
+                        "- 🎨 Renk paleti ile not rengini özelleştirin.\n" +
+                        "- Yeni not için ➕ butonuna veya Ctrl+Shift+N kısayoluna basın.\n" +
+                        "- Kontrol kutusu ☐ eklemek için Ctrl+T kullanın.\n\n" +
+                        "Serkan ŞENTÜRK tarafından özenle geliştirildi."),
                     ColorTheme = "Obsidian",
                     Left = 250,
                     Top = 180,

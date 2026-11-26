@@ -1,76 +1,58 @@
-# 📝 Zen Notes - Roll-Up Desktop Sticky Notes & To-Do Cards
+<div align="center">
 
-**Developer:** [Serkan ŞENTÜRK](https://github.com/836982756578)  
-**Copyright:** © 2026 Serkan ŞENTÜRK. All Rights Reserved.  
-**License:** MIT  
-**Platform:** Windows 10 / 11 (64-bit & 32-bit Portable)  
+# 📝 Zen Notes
 
-> Floating desktop sticky notes and checklist cards that can be pinned, color-coded, and rolled up to the screen edge.
+**Ultra-Lightweight, Roll-Up Desktop Sticky Notes & To-Do Cards for Windows**
 
----
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/836982756578/Zen-Notes)
+[![Portable](https://img.shields.io/badge/Distribution-Portable%20.EXE-10B981?style=for-the-badge)](https://github.com/836982756578/Zen-Notes/releases/latest)
+[![Languages](https://img.shields.io/badge/Languages-English%20%7C%20T%C3%BCrk%C3%A7e-8B5CF6?style=for-the-badge)](#key-features)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/836982756578/Zen-Notes?style=for-the-badge&label=Download%20Latest&color=10B981)](https://github.com/836982756578/Zen-Notes/releases/latest)
 
-## 🇬🇧 English Documentation
+<br />
 
-### ✨ Key Features
-* 📌 **Always on Top & Roll-Up:** Double click or drag to screen edge to collapse into a slim bar.
-* ✅ **Checklists & Rich Text:** Manage daily to-do tasks with strike-through completion.
-* 🎨 **Minimalist Themes:** Multiple dark and light pastel color palettes.
-* 💾 **Auto-Save:** Instant local file storage with zero cloud dependencies.
+<img src="docs/screenshots/showcase.png" alt="Zen Notes Showcase" width="100%" />
 
-### 📥 Download & Usage
-1. Download the latest portable .exe from the [Releases](https://github.com/836982756578/Zen-Notes/releases) section.
-2. Run directly — no installer or administrative privileges required.
-3. Enjoy an ultra-lightweight, native Windows experience!
+</div>
 
 ---
 
-## 🇹🇷 Türkçe Açıklama
+## Overview
 
-# ☯️ Zen Notes
+**Zen Notes** is a minimalist, portable desktop sticky notes and checklist application for Windows. Pin notes above your workspace, color-code them with 5 dark acrylic themes, and double-click any header to roll a note up into a slim, unobtrusive title bar.
 
-**Taşınabilir, Ultra Hafif Kenara Katlanabilir Akıllı Masaüstü Notları**  
-*Masaüstünüzde yüzen, kenara katlanabilen (roll-up) akıllı not ve to-do kartları.*
+## Key Features
 
----
+| Feature | Description |
+| :--- | :--- |
+| 📐 **One-Click Roll-Up** | Double-click a note's header or press `▲` to collapse it into a sleek 40px bar without losing your place. |
+| 🎨 **5 Dark Acrylic Themes** | Cycle instantly between **Obsidian**, **Emerald**, **Sunset**, **Lavender**, and **Ocean** palettes. |
+| 📌 **Always on Top** | Pin individual notes above all other windows for reference while coding, writing, or presenting. |
+| ☐ **Instant Checklists** | Press `Ctrl + T` inside any note to insert a `☐` to-do checkbox item. |
+| ⌨️ **Global Quick-Create** | Press `Ctrl + Shift + N` from any app to spawn a fresh desktop note immediately. |
+| 💾 **Instant Local Auto-Save** | Every keystroke, theme, and window position is persisted locally with zero cloud dependencies. |
+| 🌐 **English & Turkish (EN / TR)** | Built-in bilingual interface with instant switching via each note's footer (`EN/TR`) or the system tray menu. |
+| 🪶 **Featherweight Portable** | Single ~43 KB `.exe` consuming only ~2–4 MB RAM. |
 
-## 🌟 Özellikler
+## Installation & Usage
 
-- 📐 **Kenara Katlama (Roll-Up):** Notun başlığına çift tıklayarak veya `▲` butonuna basarak notu ince bir başlık çubuğuna katlayın; masaüstünüzde asla yer kaplamaz.
-- 🎨 **5 Farklı Akrilik Tema:** Obsidian (Gece Siyahı), Emerald (Zümrüt Yeşili), Sunset (Kehribar Turuncu), Lavender (Lavanta Moru) ve Ocean (Okyanus Mavisi).
-- 📌 **Her Zaman Üstte (Always-on-Top):** İğne ikonu ile notu tüm pencerelerin üzerinde tutun.
-- ⌨️ **Global Kısayol (`Ctrl+Shift+N`):** Hangi uygulamada olursanız olun anında yeni bir not kartı oluşturun.
-- ☐ **Hızlı To-Do & Kontrol Listesi:** Not içerisinde `Ctrl+T` tuşuna basarak hızlıca `☐ ` kontrol kutucuğu ekleyin.
-- 💾 **Otomatik Kayıt:** Yazdığınız her harf anında yerel olarak kaydedilir; bilgisayarınızı kapatsanız bile notlarınız güvendedir.
-- 🚀 **Taşınabilir Tek .exe:** Kurulum gerektirmez, ~39 KB boyutunda tek dosya, 2-4 MB RAM tüketimi.
+1. Download the latest portable **`ZenNotes.exe`** from the [Latest Release](https://github.com/836982756578/Zen-Notes/releases/latest) page.
+2. Double-click `ZenNotes.exe` to launch directly — no installation required.
+3. Drag any note header to position it, double-click the header to roll up/expand, and use the header buttons (`🎨 📌 ➕ ▲ ✕`) to customize.
+4. Right-click the **☯️** tray icon to create a note, roll up/expand all notes, or switch language (**EN / TR**).
 
----
+## Build from Source
 
-## 🚀 İndirme & Kullanım
-
-1. [Releases](https://github.com/836982756578/Zen-Notes/releases) sayfasından en son sürüm olan `ZenNotes.exe` dosyasını indirin.
-2. Çift tıklayarak doğrudan çalıştırın.
-3. Not kartını sürükleyerek masaüstünüzde istediğiniz yere bırakın.
-4. Başlığa çift tıklayarak katlayın veya açın.
-5. Yeni bir not açmak için karttaki `➕` butonuna veya klavyeden `Ctrl+Shift+N` tuşlarına basın!
-
----
-
-## 🛠️ Derleme (Kaynak Koddan)
+Requires Windows 10/11 with the built-in .NET Framework 4.x C# compiler (`csc.exe`):
 
 ```powershell
+git clone https://github.com/836982756578/Zen-Notes.git
+cd Zen-Notes
 .\build.ps1
 ```
 
----
+## License
 
-## 👨‍💻 Geliştirici
-
-- **Geliştirici:** Serkan ŞENTÜRK
-- **GitHub:** [@836982756578](https://github.com/836982756578)
-- **Telif Hakkı:** © 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır.
-
----
-
-## 📄 Lisans
-
-Bu proje [MIT Lisansı](LICENSE) kapsamında lisanslanmıştır.
+This project is licensed under the [MIT License](LICENSE).  
+Copyright © 2026 [Serkan ŞENTÜRK](https://github.com/836982756578).

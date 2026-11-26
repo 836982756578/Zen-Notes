@@ -1,8 +1,9 @@
-$csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+﻿$csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $out = "ZenNotes.exe"
 
 $src = @(
     "Source\AssemblyInfo.cs",
+    "Source\Lang.cs",
     "Source\NoteModel.cs",
     "Source\NoteWindow.cs",
     "Source\NotesApp.cs"

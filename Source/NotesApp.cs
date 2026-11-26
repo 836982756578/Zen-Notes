@@ -70,16 +70,30 @@ namespace ZenNotes
             {
                 AddNewNote(win.Left + 40, win.Top + 40);
             };
+            win.LanguageToggleRequested += (s, e) =>
+            {
+                ToggleLanguageAll();
+            };
 
             _windows.Add(win);
             win.Show();
+        }
+
+        private void ToggleLanguageAll()
+        {
+            Lang.Toggle();
+            UpdateNotifyMenu();
+            foreach (var w in _windows)
+            {
+                w.ApplyLanguage();
+            }
         }
 
         private void AddNewNote(double left = 300, double top = 200)
         {
             var newNote = new NoteData
             {
-                Title = "Yeni Not " + (_notesData.Count + 1),
+                Title = Lang.T("New Note ", "Yeni Not ") + (_notesData.Count + 1),
                 Left = left,
                 Top = top
             };
@@ -128,24 +142,33 @@ namespace ZenNotes
                 _notifyIcon = new NotifyIcon();
                 string exePath = Assembly.GetExecutingAssembly().Location;
                 _notifyIcon.Icon = System.Drawing.Icon.ExtractAssociatedIcon(exePath) ?? System.Drawing.SystemIcons.Application;
-                _notifyIcon.Text = "Zen Notes - Akıllı Masaüstü Notları";
                 _notifyIcon.Visible = true;
 
-                var menu = new ContextMenuStrip();
-                menu.Items.Add("➕ Yeni Not Ekle (Ctrl+Shift+N)", null, (s, e) => AddNewNote());
-                menu.Items.Add("▲ Tümünü Katla", null, (s, e) => SetAllRollState(true));
-                menu.Items.Add("▼ Tümünü Aç", null, (s, e) => SetAllRollState(false));
-                menu.Items.Add("-");
-                menu.Items.Add("🌐 Geliştirici: Serkan ŞENTÜRK", null, (s, e) =>
-                {
-                    try { Process.Start(new ProcessStartInfo("https://github.com/836982756578") { UseShellExecute = true }); } catch { }
-                });
-                menu.Items.Add("✕ Çıkış", null, (s, e) => ShutdownApp());
-
-                _notifyIcon.ContextMenuStrip = menu;
+                UpdateNotifyMenu();
                 _notifyIcon.DoubleClick += (s, e) => AddNewNote();
             }
             catch { }
+        }
+
+        private void UpdateNotifyMenu()
+        {
+            if (_notifyIcon == null) return;
+            _notifyIcon.Text = Lang.T("Zen Notes - Smart Desktop Sticky Notes", "Zen Notes - Akıllı Masaüstü Notları");
+
+            var menu = new ContextMenuStrip();
+            menu.Items.Add(Lang.T("➕ New Note (Ctrl+Shift+N)", "➕ Yeni Not Ekle (Ctrl+Shift+N)"), null, (s, e) => AddNewNote());
+            menu.Items.Add(Lang.T("▲ Roll Up All", "▲ Tümünü Katla"), null, (s, e) => SetAllRollState(true));
+            menu.Items.Add(Lang.T("▼ Expand All", "▼ Tümünü Aç"), null, (s, e) => SetAllRollState(false));
+            menu.Items.Add("-");
+            menu.Items.Add(Lang.T("🌐 Language: EN / TR (Switch to Türkçe)", "🌐 Dil: TR / EN (English'e Geç)"), null, (s, e) => ToggleLanguageAll());
+            menu.Items.Add("-");
+            menu.Items.Add(Lang.T("🌐 Developer: Serkan ŞENTÜRK", "🌐 Geliştirici: Serkan ŞENTÜRK"), null, (s, e) =>
+            {
+                try { Process.Start(new ProcessStartInfo("https://github.com/836982756578") { UseShellExecute = true }); } catch { }
+            });
+            menu.Items.Add(Lang.T("✕ Exit", "✕ Çıkış"), null, (s, e) => ShutdownApp());
+
+            _notifyIcon.ContextMenuStrip = menu;
         }
 
         private void SetAllRollState(bool rolled)

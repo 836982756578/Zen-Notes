@@ -26,14 +26,19 @@ namespace ZenNotes
         public event EventHandler NoteDeleted;
         public event EventHandler NoteChanged;
         public event EventHandler CreateNewRequested;
+        public event EventHandler LanguageToggleRequested;
 
         private Border _outerBorder;
         private Border _headerBorder;
         private TextBox _txtTitle;
         private TextBox _txtContent;
         private Grid _bodyGrid;
-        private Button _btnRoll;
+        private Button _btnTheme;
         private Button _btnPin;
+        private Button _btnNew;
+        private Button _btnRoll;
+        private Button _btnClose;
+        private Button _btnLang;
         private TextBlock _txtCharCount;
         private DispatcherTimer _saveDebounceTimer;
         private double _expandedHeight = 340;
@@ -132,10 +137,10 @@ namespace ZenNotes
             var actions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
 
             // Theme picker button (palette)
-            var btnTheme = CreateSmallButton("🎨", "Tema Rengini Değiştir", (s, e) => CycleTheme());
+            _btnTheme = CreateSmallButton("🎨", "", (s, e) => CycleTheme());
 
             // Pin button
-            _btnPin = CreateSmallButton(Data.IsPinned ? "📌" : "📍", "Her Zaman Üstte Tut", (s, e) =>
+            _btnPin = CreateSmallButton(Data.IsPinned ? "📌" : "📍", "", (s, e) =>
             {
                 Data.IsPinned = !Data.IsPinned;
                 Topmost = Data.IsPinned;
@@ -144,26 +149,26 @@ namespace ZenNotes
             });
 
             // New note button
-            var btnNew = CreateSmallButton("➕", "Yeni Not Ekle", (s, e) =>
+            _btnNew = CreateSmallButton("➕", "", (s, e) =>
             {
                 if (CreateNewRequested != null) CreateNewRequested(this, EventArgs.Empty);
             });
 
             // Roll-up toggle button
-            _btnRoll = CreateSmallButton(Data.IsRolledUp ? "▼" : "▲", "Kenara Katla / Aç", (s, e) => ToggleRollUp());
+            _btnRoll = CreateSmallButton(Data.IsRolledUp ? "▼" : "▲", "", (s, e) => ToggleRollUp());
 
             // Close button
-            var btnClose = CreateSmallButton("✕", "Notu Sil", (s, e) =>
+            _btnClose = CreateSmallButton("✕", "", (s, e) =>
             {
                 if (NoteDeleted != null) NoteDeleted(this, EventArgs.Empty);
                 Close();
             });
 
-            actions.Children.Add(btnTheme);
+            actions.Children.Add(_btnTheme);
             actions.Children.Add(_btnPin);
-            actions.Children.Add(btnNew);
+            actions.Children.Add(_btnNew);
             actions.Children.Add(_btnRoll);
-            actions.Children.Add(btnClose);
+            actions.Children.Add(_btnClose);
 
             Grid.SetColumn(iconTxt, 0);
             Grid.SetColumn(_txtTitle, 1);
@@ -224,13 +229,31 @@ namespace ZenNotes
             var fGrid = new Grid();
             fGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             fGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            fGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             _txtCharCount = new TextBlock
             {
-                Text = "0 karakter",
+                Text = "",
                 FontSize = 10,
                 Foreground = new SolidColorBrush(ColorFromHex("#6E6E82")),
                 VerticalAlignment = VerticalAlignment.Center
+            };
+
+            _btnLang = new Button
+            {
+                Content = Lang.Code,
+                FontSize = 9.5,
+                FontWeight = FontWeights.SemiBold,
+                Foreground = new SolidColorBrush(ColorFromHex("#90A0C0")),
+                Background = Brushes.Transparent,
+                BorderThickness = new Thickness(0),
+                Padding = new Thickness(4, 0, 6, 0),
+                Cursor = Cursors.Hand,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            _btnLang.Click += (s, e) =>
+            {
+                if (LanguageToggleRequested != null) LanguageToggleRequested(this, EventArgs.Empty);
             };
 
             var authorText = new TextBlock
@@ -247,8 +270,10 @@ namespace ZenNotes
             };
 
             Grid.SetColumn(_txtCharCount, 0);
-            Grid.SetColumn(authorText, 1);
+            Grid.SetColumn(_btnLang, 1);
+            Grid.SetColumn(authorText, 2);
             fGrid.Children.Add(_txtCharCount);
+            fGrid.Children.Add(_btnLang);
             fGrid.Children.Add(authorText);
             miniFooter.Child = fGrid;
 
@@ -268,7 +293,7 @@ namespace ZenNotes
                 _bodyGrid.Visibility = Visibility.Collapsed;
             }
 
-            UpdateFooter();
+            ApplyLanguage();
 
             SizeChanged += (s, e) =>
             {
@@ -351,10 +376,25 @@ namespace ZenNotes
             TriggerSave();
         }
 
+        public void ApplyLanguage()
+        {
+            _btnTheme.ToolTip = Lang.T("Change Theme Color", "Tema Rengini Değiştir");
+            _btnPin.ToolTip = Lang.T("Always on Top", "Her Zaman Üstte Tut");
+            _btnNew.ToolTip = Lang.T("New Note", "Yeni Not Ekle");
+            _btnRoll.ToolTip = Lang.T("Roll Up / Expand", "Kenara Katla / Aç");
+            _btnClose.ToolTip = Lang.T("Delete Note", "Notu Sil");
+            if (_btnLang != null)
+            {
+                _btnLang.Content = Lang.IsTr ? "TR/EN" : "EN/TR";
+                _btnLang.ToolTip = Lang.T("Switch Language (EN / TR)", "Dili Değiştir (EN / TR)");
+            }
+            UpdateFooter();
+        }
+
         private void UpdateFooter()
         {
             int len = _txtContent.Text != null ? _txtContent.Text.Length : 0;
-            _txtCharCount.Text = string.Format("{0} karakter", len);
+            _txtCharCount.Text = string.Format(Lang.T("{0} chars", "{0} karakter"), len);
         }
 
         private void TriggerSave()
